@@ -1,0 +1,42 @@
+import { category, fmtSeats, g, WIKI } from '../facts';
+
+/** Seated capacity. Capacities change with refits and events, so the tolerance is generous. */
+export default category({
+  id: 'stadiums',
+  family: 'count',
+  rule: 'Most seats at the bottom',
+  short: 'biggest',
+  question: 'Which holds more people?',
+  pick: 'high',
+  scale: 'ratio',
+  tol: 0.05,
+  fmt: fmtSeats,
+  items: [
+    ...g({ src: WIKI, sub: 'stadium', tag: 'sport' }, [
+      ['Rungrado 1st of May Stadium', 114000, { sub: 'Pyongyang' }], ['Narendra Modi Stadium', 132000, { sub: 'cricket, India' }],
+      ['Michigan Stadium', 107601, { sub: '"The Big House"' }], ['Beaver Stadium', 106572, { sub: 'college football' }],
+      ['Ohio Stadium', 102780], ['Melbourne Cricket Ground', 100024], ['Camp Nou', 99354, 99000, 105000, { sub: 'FC Barcelona', wiki: 'Camp Nou' }],
+      ['FNB Stadium', 94736, { sub: 'Soccer City, Johannesburg' }], ['Rose Bowl', 89702, { wiki: 'Rose Bowl (stadium)' }],
+      ['Wembley Stadium', 90000], ['Estadio Azteca', 83264, 83000, 87523, { sub: 'Mexico City' }], ['Bukit Jalil National Stadium', 87411],
+      ['Borg El Arab Stadium', 86000], ['Salt Lake Stadium', 85000, { sub: 'Kolkata' }], ['Signal Iduna Park', 81365, { sub: 'Dortmund' }],
+      ['Stade de France', 80698], ['Santiago Bernabéu Stadium', 83186, 78297, 85000, { sub: 'Real Madrid' }],
+      ['Luzhniki Stadium', 81000], ['Beijing National Stadium', 80000, { sub: 'Bird\'s Nest' }],
+      ['Old Trafford', 74310, { sub: 'Manchester United' }], ['MetLife Stadium', 82500], ['AT&T Stadium', 80000, 80000, 105000, { sub: 'Dallas Cowboys' }],
+      ['San Siro', 75817, { sub: 'Milan' }], ['Allianz Arena', 75024, { sub: 'Bayern Munich' }], ['Twickenham Stadium', 82000],
+      ['Maracanã', 78838, { sub: 'Rio de Janeiro', wiki: 'Maracanã Stadium' }], ['Olympiastadion Berlin', 74475, { wiki: 'Olympiastadion (Berlin)' }],
+      ['Principality Stadium', 73931, { sub: 'Cardiff' }], ['Tottenham Hotspur Stadium', 62850], ['Emirates Stadium', 60704, { sub: 'Arsenal' }],
+      ['Anfield', 61276, { sub: 'Liverpool FC' }], ['Celtic Park', 60411], ['Parc des Princes', 47929, { sub: 'Paris Saint-Germain' }],
+      ['Stamford Bridge', 40343, { sub: 'Chelsea', wiki: 'Stamford Bridge (stadium)' }], ['Allianz Stadium', 41507, { sub: 'Juventus', wiki: 'Juventus Stadium' }],
+      ['La Bombonera', 54000, 49000, 57200, { sub: 'Boca Juniors', wiki: 'La Bombonera' }], ['Fenway Park', 37755, { sub: 'baseball, Boston' }],
+      ['Yankee Stadium', 46537], ['Wrigley Field', 41649], ['Madison Square Garden', 19812, 18000, 20789, { sub: 'arena' }],
+      ['Crypto.com Arena', 19079, 18997, 20000, { sub: 'Los Angeles arena' }],
+      ['O2 Arena', 20000, { sub: 'London arena', wiki: 'The O2 Arena' }], ['Royal Albert Hall', 5272, { sub: 'concert hall' }],
+      ['Sydney Opera House', 2679, { sub: 'main concert hall' }],
+      ['Colosseum', 65000, 50000, 80000, { sub: 'in ancient Rome' }], ['Circus Maximus', 150000, 150000, 250000, { sub: 'in ancient Rome' }],
+      ['Indianapolis Motor Speedway', 257325, { sub: 'permanent seats' }], ['Wimbledon Centre Court', 14979, { wiki: 'Centre Court' }],
+      ['Arthur Ashe Stadium', 23771, { sub: 'tennis' }], ['Lord\'s', 31100, { sub: 'cricket, London', wiki: 'Lord\'s' }],
+      ['Croke Park', 82300, { sub: 'Dublin' }], ['Hampden Park', 51866], ['Johan Cruyff Arena', 55865, { sub: 'Amsterdam' }],
+      ['Hollywood Bowl', 17500], ['Red Rocks Amphitheatre', 9525],
+    ]),
+  ],
+});

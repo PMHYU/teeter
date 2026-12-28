@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b2350" />
+  <title>Privacy · Teeter</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { --bg: #0b2350; --ink: #e6eeff; --muted: #9fb8e8; --edge: rgba(230,238,255,0.28); --accent: #ff5a1f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background-image: linear-gradient(rgba(159,184,232,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(159,184,232,0.06) 1px, transparent 1px); background-size: 16px 16px; }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+    .head { font: 500 12px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--edge); padding-bottom: 10px; }
+    h1 { font: 800 30px 'Arial Black', Arial, sans-serif; margin: 18px 0 6px; }
+    h2 { font: 700 13px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 32px 0 8px; }
+    p, li { color: #d9e3fb; }
+    ul { padding-left: 20px; }
+    code { font: 13px ui-monospace, Menlo, Consolas, monospace; background: rgba(230,238,255,0.08); padding: 1px 5px; border-radius: 3px; }
+    .box { border: 1px solid var(--edge); border-radius: 4px; padding: 14px 16px; margin: 16px 0; }
+    button, .btn { font: 700 14px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1px; text-transform: uppercase; border: 0; border-radius: 5px; padding: 11px 18px; cursor: pointer; background: var(--accent); color: var(--bg); text-decoration: none; display: inline-block; }
+    .ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    #done { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="head">Teeter · Privacy · Updated December 2026</div>
+  <h1>Your data, in plain English</h1>
+  <p>Teeter has no accounts, no names, no emails, no ads and no cookies. Here is everything it stores and sends, and how to delete it.</p>
+
+  <h2>On your device</h2>
+  <p>Your browser keeps (in local storage, never shared with other sites):</p>
+  <ul>
+    <li>a <b>random device id</b> (made up on your first visit, not linked to you or your phone),</li>
+    <li>your <b>results</b>: height, stamp and the share text for each day you played, your streak and best,</li>
+    <li>a climb <b>in progress</b>, so a reload doesn't lose it,</li>
+    <li>your <b>sound</b> setting, and a list of which facts came up recently (so days don't repeat).</li>
+  </ul>
+
+  <h2>Sent to our server</h2>
+  <ul>
+    <li><b>Your daily result</b>: the day, your device id, the order you stacked the blocks in, and your height. We use it to show everyone's daily stats (like "you beat 81% today"). Your result is only ever shown as part of totals.</li>
+    <li><b>Anonymous game events</b>: things like "started", "reached stage 3", "tapped share", with the day and device id. They tell us where the game is too hard or confusing.</li>
+    <li><b>Error reports</b>: if the game crashes, the error message and where in the code it happened.</li>
+    <li><b>Page views</b> are counted with Vercel Web Analytics, which uses no cookies and doesn't track you across sites.</li>
+  </ul>
+  <p>We don't store IP addresses with any of this, we don't sell or share it, and we don't use it for advertising. Results and events are deleted after 12 months.</p>
+
+  <h2>Reset your data</h2>
+  <div class="box">
+    <p style="margin-top:0">This deletes everything Teeter stored on <b>this device</b>: results, streak, settings and your device id. It can't be undone.</p>
+    <button id="reset">Reset my data</button> <span id="done"></span>
+  </div>
+  <p>Your device id (for a deletion request): <code id="dev">none</code></p>
+  <p>To delete what the server holds for your device id, or for any question, contact: <b><a href="mailto:danilmotylov2@gmail.com">danilmotylov2@gmail.com</a></b>.</p>
+
+  <p style="margin-top:36px"><a class="btn ghost" href="/">Back to the game</a></p>
+</main>
+<script>
+  const KEYS = ['teeter.save', 'teeter.hist'];
+  try {
+    const s = JSON.parse(localStorage.getItem('teeter.save') || 'null');
+    if (s && s.deviceId) document.getElementById('dev').textContent = s.deviceId;
+  } catch (e) { /* nothing stored */ }
+  document.getElementById('reset').onclick = () => {
+    if (!confirm('Delete all Teeter data on this device? This cannot be undone.')) return;
+    for (const k of KEYS) localStorage.removeItem(k);
+    for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith('teeter.')) localStorage.removeItem(k); }
+    document.getElementById('dev').textContent = 'none';
+    document.getElementById('done').textContent = 'Done. Everything on this device is gone.';
+  };
+</script>
+</body>
+</html>

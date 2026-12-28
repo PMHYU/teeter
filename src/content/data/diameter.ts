@@ -1,0 +1,40 @@
+import { category, fmtKm, g, WIKI } from '../facts';
+
+/** Mean diameter (km) of planets, moons, dwarf planets and asteroids. */
+export default category({
+  id: 'diameter',
+  family: 'size',
+  rule: 'Biggest world at the bottom',
+  short: 'biggest',
+  question: 'Which is bigger across?',
+  pick: 'high',
+  scale: 'ratio',
+  tol: 0.02,
+  fmt: fmtKm,
+  items: [
+    ...g({ src: WIKI, tag: 'space' }, [
+      ['The Sun', 1392700, { sub: 'star', wiki: 'Sun' }], ['Jupiter', 139820, { sub: 'planet' }], ['Saturn', 116460, { sub: 'planet' }],
+      ['Uranus', 50724, { sub: 'planet' }], ['Neptune', 49244, { sub: 'planet' }], ['Earth', 12742, { sub: 'planet' }],
+      ['Venus', 12104, { sub: 'planet' }], ['Mars', 6779, { sub: 'planet' }], ['Mercury', 4879, { sub: 'planet', wiki: 'Mercury (planet)' }],
+      ['Ganymede', 5268, { sub: 'Jupiter\'s moon', wiki: 'Ganymede (moon)' }], ['Titan', 5150, { sub: 'Saturn\'s moon', wiki: 'Titan (moon)' }],
+      ['Callisto', 4821, { sub: 'Jupiter\'s moon', wiki: 'Callisto (moon)' }], ['Io', 3643, { sub: 'Jupiter\'s moon', wiki: 'Io (moon)' }],
+      ['The Moon', 3475, { sub: 'Earth\'s moon', wiki: 'Moon' }], ['Europa', 3122, { sub: 'Jupiter\'s moon', wiki: 'Europa (moon)' }],
+      ['Triton', 2707, { sub: 'Neptune\'s moon', wiki: 'Triton (moon)' }], ['Pluto', 2377, { sub: 'dwarf planet' }],
+      ['Eris', 2326, { sub: 'dwarf planet', wiki: 'Eris (dwarf planet)' }], ['Titania', 1577, { sub: 'Uranus\'s moon', wiki: 'Titania (moon)' }],
+      ['Rhea', 1527, { sub: 'Saturn\'s moon', wiki: 'Rhea (moon)' }], ['Haumea', 1560, 1500, 1640, { sub: 'dwarf planet' }],
+      ['Oberon', 1523, { sub: 'Uranus\'s moon', wiki: 'Oberon (moon)' }], ['Iapetus', 1469, { sub: 'Saturn\'s moon', wiki: 'Iapetus (moon)' }],
+      ['Makemake', 1430, { sub: 'dwarf planet' }], ['Charon', 1212, { sub: 'Pluto\'s moon', wiki: 'Charon (moon)' }],
+      ['Dione', 1123, { sub: 'Saturn\'s moon', wiki: 'Dione (moon)' }], ['Tethys', 1062, { sub: 'Saturn\'s moon', wiki: 'Tethys (moon)' }],
+      ['Ceres', 939, { sub: 'dwarf planet', wiki: 'Ceres (dwarf planet)' }], ['Vesta', 525, { sub: 'asteroid', wiki: '4 Vesta' }],
+      ['Enceladus', 504, { sub: 'Saturn\'s moon' }], ['Miranda', 472, { sub: 'Uranus\'s moon', wiki: 'Miranda (moon)' }],
+      ['Mimas', 396, { sub: 'Saturn\'s moon', wiki: 'Mimas (moon)' }], ['Proteus', 420, { sub: 'Neptune\'s moon', wiki: 'Proteus (moon)' }],
+      ['Phoebe', 213, { sub: 'Saturn\'s moon', wiki: 'Phoebe (moon)' }], ['Phobos', 22.5, { sub: 'Mars\'s moon' }],
+      ['Deimos', 12.4, { sub: 'Mars\'s moon', wiki: 'Deimos (moon)' }], ['Halley\'s Comet', 11, { sub: 'comet nucleus, avg.' }],
+      ['Bennu', 0.49, { sub: 'asteroid', wiki: '101955 Bennu' }], ['Eros', 16.8, { sub: 'asteroid', wiki: '433 Eros' }],
+      ['Arrokoth', 36, { sub: 'farthest object visited (longest side)' }],
+      ['Sirius A', 2380000, 2340000, 2420000, { sub: 'brightest star in the night sky', wiki: 'Sirius' }],
+      ['Betelgeuse', 1.05e9, 0.8e9, 1.3e9, { sub: 'red supergiant (estimates vary)' }],
+      ['Proxima Centauri', 214000, { sub: 'nearest star' }],
+    ]),
+  ],
+});

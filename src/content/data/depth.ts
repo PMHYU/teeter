@@ -1,0 +1,40 @@
+import { category, fmtM, g, WIKI } from '../facts';
+
+/** Deepest point (m below the surface: sea, lake surface or ground). */
+export default category({
+  id: 'depth',
+  family: 'depth',
+  rule: 'Deepest at the bottom',
+  short: 'deepest',
+  question: 'Which goes deeper?',
+  pick: 'high',
+  scale: 'ratio',
+  tol: 0.03,
+  fmt: fmtM,
+  items: [
+    ...g({ src: WIKI, tag: 'nature' }, [
+      ['Mariana Trench', 10935, 10900, 10994, { sub: 'Challenger Deep' }],
+      ['Tonga Trench', 10800, { sub: 'ocean trench' }], ['Kuril–Kamchatka Trench', 9600, { sub: 'ocean trench' }],
+      ['Puerto Rico Trench', 8376, { sub: 'Atlantic\'s deepest' }], ['Java Trench', 7290, 7192, 7450, { sub: 'Indian Ocean\'s deepest', wiki: 'Sunda Trench' }],
+      ['South Sandwich Trench', 8265, { sub: 'Southern Ocean\'s deepest' }], ['Molloy Deep', 5550, { sub: 'Arctic Ocean\'s deepest' }],
+      ['Average ocean floor', 3688, { sub: 'average depth', wiki: 'Ocean' }], ['Titanic wreck', 3800, { sub: 'shipwreck', wiki: 'Wreck of the Titanic' }],
+      ['Mediterranean Sea', 5267, { sub: 'deepest point', wiki: 'Calypso Deep' }], ['Red Sea', 3040, { sub: 'deepest point' }],
+      ['Black Sea', 2212, { sub: 'deepest point' }], ['North Sea', 725, { sub: 'deepest point' }],
+      ['Baltic Sea', 459, { sub: 'deepest point' }], ['Lake Baikal', 1642, { sub: 'deepest lake' }],
+      ['Lake Tanganyika', 1470, { sub: 'lake' }], ['Caspian Sea', 1025, { sub: 'lake' }], ['Lake Malawi', 706, { sub: 'lake' }],
+      ['Crater Lake', 594, { sub: 'lake' }], ['Lake Tahoe', 501, { sub: 'lake' }], ['Lake Superior', 406, { sub: 'lake' }],
+      ['Lake Geneva', 310, { sub: 'lake' }], ['Loch Ness', 230, { sub: 'lake' }], ['Lake Titicaca', 281, { sub: 'lake' }],
+      ['Lake Como', 425, { sub: 'lake' }], ['Dead Sea', 298, 290, 310, { sub: 'lake' }],
+      ['Kola Superdeep Borehole', 12262, { sub: 'deepest hole ever drilled' }],
+      ['Mponeng gold mine', 4000, 3900, 4000, { sub: 'deepest mine', wiki: 'Mponeng Gold Mine' }],
+      ['Veryovkina Cave', 2212, { sub: 'deepest known cave' }], ['Krubera Cave', 2197, { sub: 'cave' }],
+      ['Gulf of Mexico', 4384, { sub: 'deepest point', wiki: 'Sigsbee Deep' }], ['Lake Michigan', 281, { sub: 'lake' }], ['Hudson Bay', 270, { sub: 'deepest point' }],
+      ['Great Blue Hole', 125, { sub: 'sea sinkhole' }], ['Dean\'s Blue Hole', 202, { sub: 'sea sinkhole' }],
+      ['Grand Canyon', 1857, { sub: 'deepest point' }], ['Colca Canyon', 3270, { sub: 'canyon' }],
+      ['Deepest scuba dive', 332, { sub: 'record', wiki: 'Ahmed Gabr' }],
+      ['Sperm whale dive', 2250, 2000, 3000, { sub: 'deepest dives', wiki: 'Sperm whale' }],
+      ['Emperor penguin dive', 564, { sub: 'record dive', wiki: 'Emperor penguin' }],
+      ['Cuvier\'s beaked whale dive', 2992, { sub: 'record mammal dive', wiki: 'Cuvier\'s beaked whale' }],
+    ]),
+  ],
+});
