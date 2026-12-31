@@ -1,8 +1,5 @@
 # Teeter (working title)
 
-A daily 2–3 minute browser game: random chaos challenges, bet a block size on yourself, stack your tower, don't let it fall.
-Design brief: [GAME_DESIGN.md](GAME_DESIGN.md).
-
 ## Run it
 
 ```powershell
